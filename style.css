@@ -32,10 +32,7 @@
   --line: #d5dfed;
   --muted: #51647f;
   scroll-behavior: smooth;
-  --bar-gap: 20px;
-  --bar-height: 72px;
-  --bar-space: calc(var(--bar-gap) + var(--bar-height));
-  scroll-padding-top: calc(var(--bar-space) + 12px);
+  scroll-padding-top: 32px;
 }
 body {
   margin: 0;
@@ -120,7 +117,6 @@ a {
   display: none !important;
 }
 .hero {
-  padding-top: var(--bar-space);
   isolation: isolate;
   position: relative;
   overflow: hidden;
@@ -162,16 +158,15 @@ footer .wrap,
   align-items: center;
 }
 .bar {
-  position: fixed;
-  inset: var(--bar-gap) 0 auto;
-  z-index: 15;
-  backdrop-filter: blur(14px);
+  margin-top: 20px;
+  position: relative;
+  z-index: 5;
   justify-content: space-between;
   border-radius: 60px;
   background: #ffffffed;
   border: 1px solid #fff;
   box-shadow: 0 6px 24px #10436b0d;
-  min-height: var(--bar-height);
+  min-height: 72px;
   padding: 10px 14px 10px 26px;
 }
 .logo {
@@ -968,12 +963,10 @@ footer .site {
   .hero {
     min-height: 520px;
   }
-  :root {
-    --bar-gap: 14px;
-    --bar-height: 66px;
-  }
   .bar {
+    margin-top: 14px;
     padding: 9px 12px 9px 20px;
+    min-height: 62px;
   }
   nav {
     font-size: 14px;
@@ -1076,11 +1069,9 @@ footer .site {
     background-size: 100% auto;
     background-position: bottom center;
   }
-  :root {
-    --bar-height: 56px;
-  }
   .bar {
     width: 94%;
+    min-height: 56px;
     padding: 7px 9px 7px 12px;
   }
   .tools {
