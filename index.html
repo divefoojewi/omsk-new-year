@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Новогодний Омск · Афиша 2027 | Окрест</title>
+    <meta
+      name="description"
+      content="Новогодняя афиша Омска. Найдите спектакль, концерт или ёлку, прокатитесь по зимней карте и посмотрите программу на Окресте."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#d7ecff" />
+    <link
+      rel="preload"
+      href="assets/hero.webp"
+      as="image"
+      media="(min-width: 731px)"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="route.css" />
+    <script defer src="events.js"></script>
+    <script defer src="route.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="omsk-page">
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="ext" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24">
+        <path d="M3 12h17M13 5l7 7-7 7" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path
+          d="M12 21S2 15 2 8.5a5.4 5.4 0 0 1 10-3 5.4 5.4 0 0 1 10 3C22 15 12 21 12 21Z"
+        />
+      </symbol>
+      <symbol id="map" viewBox="0 0 24 24">
+        <path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15m8-12v15" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path
+          d="M7.5 3v4m9-4v4M3 10h18M8 14h.2m3.8 0h.2m3.8 0h.2M8 17.5h.2m3.8 0h.2"
+        />
+      </symbol>
+      <symbol id="flake" viewBox="0 0 24 24">
+        <g stroke-width="1.55">
+          <path id="arm" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3" />
+          <use href="#arm" transform="rotate(60 12 12)" />
+          <use href="#arm" transform="rotate(120 12 12)" />
+        </g>
+      </symbol>
+      <symbol id="star" viewBox="0 0 40 40">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M20 0C22 15 24 17 40 20C24 22 22 25 20 40C18 25 16 22 0 20C16 17 18 15 20 0"
+        />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12m0-12L6 18" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="gift">
+        <path
+          d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-9 0-7-8-3-6 2 1 3 6 3 6s1-5 3-6c4-2 6 6-3 6Z"
+        />
+      </symbol>
+      <symbol id="repeat" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />
+      </symbol>
+    </svg>
+    <main>
+      <section class="hero" id="top" aria-labelledby="headline">
+        <div class="landscape"></div>
+        <canvas id="flakes" aria-hidden="true"></canvas>
+        <header class="wrap bar">
+          <a
+            class="logo"
+            href="https://okrestmap.ru/home/omsk"
+            aria-label="Окрест, главная страница Омска"
+            ><img
+              src="assets/favicon.svg"
+              alt=""
+              width="43"
+              height="43"
+            />Окрест</a
+          >
+          <nav id="links">
+            <a href="#events">Афиша</a><a href="#route">Карта событий</a
+            ><a href="#reviews">О поездке</a><a href="#faq">Вопросы</a>
+          </nav>
+          <div class="tools">
+            <button
+              class="round"
+              id="saved"
+              aria-label="Избранное"
+              title="Избранное"
+            >
+              <svg class="i"><use href="#heart" /></svg
+              ><span hidden id="badge"></span>
+            </button>
+            <a class="site" href="https://okrestmap.ru/home/omsk"
+              >На Окрест <svg class="i"><use href="#ext" /></svg
+            ></a>
+            <button
+              id="burger"
+              aria-controls="links"
+              aria-expanded="false"
+              aria-label="Меню"
+              class="round"
+            >
+              <svg class="i"><use href="#menu" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="wrap intro">
+          <div class="season">
+            <span></span>1 декабря 2026 - 15 января 2027<span></span>
+          </div>
+          <h1 id="headline">
+            Новый год
+            <span
+              >в Омске<svg
+                class="inkline"
+                viewBox="0 0 400 30"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M2 25Q136 -7 367 9Q378 12 360 13Q196 2 4 29ZM99 24Q220 6 396 16Q406 20 389 20Q220 13 99 24"
+                /></svg
+            ></span>
+          </h1>
+          <p>Ёлки, спектакли и концерты<br />для детей и взрослых</p>
+          <div class="hero-actions">
+            <button class="primary" data-browse>
+              <svg class="i"><use href="#cal" /></svg>Смотреть афишу
+            </button>
+            <button class="glass" id="lucky">
+              <svg class="i"><use href="#gift" /></svg>Сюрприз от лиса
+            </button>
+          </div>
+        </div>
+        <button class="round" id="snow" aria-label="Снег" aria-pressed="true">
+          <svg class="i"><use href="#flake" /></svg>
+        </button>
+        <svg
+          class="drift"
+          viewBox="0 0 1600 52"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="#fff"
+            d="M0 21Q180 45 345 29T720 34Q920 51 1150 30T1450 31Q1550 30 1600 14V52H0Z"
+          />
+        </svg>
+      </section>
+      <section class="wrap picks" id="events">
+        <div class="section-head">
+          <h2>
+            Куда сходить<svg
+              class="rays"
+              viewBox="0 0 44 42"
+              aria-hidden="true"
+            >
+              <path
+                d="m6 19 4-14m6 20L32 9m-9 24 16-3"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </h2>
+          <div class="paging">
+            <button class="plain" data-browse>
+              <svg class="i"><use href="#list" /></svg>Все события
+            </button>
+            <button class="round" id="prev" aria-label="Предыдущие события">
+              <svg class="i"><use href="#right" /></svg>
+            </button>
+            <button class="round" id="next" aria-label="Следующие события">
+              <svg class="i"><use href="#right" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cards" aria-live="polite"></div>
+      </section>
+      <section id="route" class="wrap"></section>
+      <section id="reviews" class="wrap">
+        <div class="quote">
+          <div class="story">
+            <div class="postmark" aria-hidden="true">
+              <svg viewBox="0 0 170 100">
+                <g stroke="currentColor" fill="none" stroke-width="2">
+                  <circle cx="117" cy="50" r="44" />
+                  <circle cx="117" cy="50" r="39" stroke-dasharray="2 2" />
+                  <path
+                    d="M3 25q17 -8 35 0t36 0M3 36q17 -8 35 0t32 0M3 47q17 -8 35 0t30 0M3 58q17 -8 35 0t31 0M75 38h84M75 62h84"
+                  />
+                </g>
+                <text
+                  x="117"
+                  y="56"
+                  fill="currentColor"
+                  font-size="17"
+                  font-weight="800"
+                  text-anchor="middle"
+                  letter-spacing="2"
+                >
+                  ОМСК
+                </text>
+                <use
+                  href="#flake"
+                  x="106"
+                  y="13"
+                  width="22"
+                  height="22"
+                  stroke="currentColor"
+                  fill="none"
+                />
+                <text
+                  x="117"
+                  y="78"
+                  fill="currentColor"
+                  font-size="13"
+                  text-anchor="middle"
+                >
+                  2027
+                </text>
+              </svg>
+            </div>
+            <h2>Открытка из поезда</h2>
+            <blockquote>«Было весело, интерактивно и необычно»</blockquote>
+            <p>
+              Ксения о поездке на «Сказочном экспрессе Сибирского Деда Мороза» в
+              прошлом сезоне
+            </p>
+            <a
+              href="https://altarf-tour.ru/skazochnyi-ekspress-sibirskogo-deda-moroza/#:~:text=Ксения"
+              >Отзыв от 4 февраля 2026 года ↗</a
+            >
+          </div>
+          <img
+            loading="lazy"
+            src="assets/train.webp"
+            alt="Красный паровоз на фоне новогоднего Омска"
+          />
+        </div>
+      </section>
+      <section class="wrap help" id="faq">
+        <div>
+          <h2>Вопросы и ответы</h2>
+          <p>Нужна помощь с выбором?</p>
+          <button class="plain" data-request>
+            Заказать звонок <svg class="i"><use href="#right" /></svg>
+          </button>
+        </div>
+        <div>
+          <details>
+            <summary>Как узнать цену и купить билет?</summary>
+            <p>
+              Выберите событие и перейдите на «Окрест». В карточке уточните
+              стоимость, наличие мест и условия организатора. На этой странице
+              нет оплаты.
+            </p>
+          </details>
+          <details>
+            <summary>Откуда взято расписание?</summary>
+            <p>
+              В подборке 121 событие из
+              <a href="https://okrestmap.ru/home/omsk/novyy-god"
+                >новогодней афиши Омска</a
+              >
+              на 18 декабря 2026 года. Возможны изменения. Перед поездкой
+              уточните время у организатора.
+            </p>
+          </details>
+          <details>
+            <summary>Как сохранить событие?</summary>
+            <p>
+              Нажмите на сердечко рядом с событием. Избранное хранится в этом
+              браузере и доступно по кнопке с сердцем вверху страницы.
+            </p>
+          </details>
+          <details class="proof">
+            <summary>Кто организует «Сказочный экспресс»?</summary>
+            <p>
+              Туроператор ООО «Альтарф Тур» публикует программу и даты рейсов из
+              Омска. На сайте компании указан реестровый номер
+              В031-00161-00/02984057.
+            </p>
+            <div>
+              <a
+                href="https://altarf-tour.ru/skazochnyi-ekspress-sibirskogo-deda-moroza/"
+                >Программа поездки ↗</a
+              >
+              <a
+                href="https://altarf-tour.ru/nashi-dokumenti/свидетельство-о-регистрации/"
+                >Свидетельство о регистрации ↗</a
+              >
+              <a
+                href="https://ev.economy.gov.ru/lk_exp/registry/to/45fc498e-9499-448e-af23-a3411dbb9e1f"
+                >Реестр туроператоров ↗</a
+              >
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="https://okrestmap.ru/home/omsk"
+          ><img
+            src="assets/favicon.svg"
+            alt=""
+            width="43"
+            height="43"
+          />Окрест</a
+        ><span>Учебная новогодняя афиша Омска</span
+        ><button data-policy>Конфиденциальность</button
+        ><a class="site" href="https://okrestmap.ru/home/omsk"
+          >На Окрест <svg class="i"><use href="#ext" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="catalog" aria-labelledby="catalogTitle">
+      <div class="panel">
+        <div class="catalogHead">
+          <h2 id="catalogTitle">Афиша Омска</h2>
+          <div
+            class="fast-days"
+            role="group"
+            aria-label="Быстрый выбор даты"
+          ></div>
+        </div>
+        <input
+          type="search"
+          aria-label="Поиск по названию или месту"
+          id="query"
+          placeholder="Название события или площадка"
+        />
+        <div class="filters">
+          <label
+            >Вид события<select id="genre">
+              <option value="">Все виды</option>
+            </select></label
+          ><label
+            >Дата<select id="day">
+              <option value="">Все даты</option>
+            </select></label
+          ><label
+            >Сортировка<select id="sort">
+              <option value="date">Сначала ранние</option>
+              <option value="late">Сначала поздние</option>
+              <option value="type">По виду</option>
+              <option value="title">По названию</option>
+            </select></label
+          >
+        </div>
+        <div class="counter">
+          <span id="total" role="status"></span
+          ><button id="reset">Сбросить фильтры</button>
+        </div>
+        <div id="rows" tabindex="0"></div>
+        <div class="source">
+          <span>Данные от 18.12.2026</span
+          ><a class="primary" href="https://okrestmap.ru/home/omsk/novyy-god"
+            >Афиша на Окресте <svg class="i"><use href="#ext" /></svg
+          ></a>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="callback" aria-labelledby="formTitle">
+      <form id="request" class="panel" method="dialog" autocomplete="off">
+        <h2 id="formTitle">Заказать звонок</h2>
+        <p>
+          Демонстрационная форма. Введите вымышленные контакты. Данные не отправляются.
+        </p>
+        <label
+          >Событие<select name="event" required>
+            <option value="">Выберите событие</option>
+          </select></label
+        >
+        <label
+          >Имя<input
+            name="visitor"
+            minlength="2"
+            maxlength="40"
+            required
+            placeholder="Анна"
+            autocomplete="off"
+        /></label>
+        <label
+          >Телефон<input
+            type="tel"
+            name="phone"
+            required
+            placeholder="+7 (900) 000-00-00"
+            autocomplete="off"
+        /></label>
+        <div class="agree">
+          <input id="consent" type="checkbox" required name="consent" />
+          <div>
+            <label for="consent"
+              >Я соглашаюсь на обработку персональных данных.</label
+            >
+            <button type="button" data-policy>
+              Политика конфиденциальности
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="primary">Оставить заявку</button>
+        <p role="status" id="feedback"></p>
+      </form>
+    </dialog>
+    <dialog id="policy" aria-labelledby="privacyTitle">
+      <div class="panel">
+        <h2 id="privacyTitle">Обработка данных</h2>
+        <p>Демонстрационная форма проверяет данные только в браузере. Имя и телефон не отправляются и не сохраняются сайтом. Используйте вымышленные контакты.</p>
+        <p>В избранном хранятся только номера выбранных событий. Удалить событие можно повторным нажатием на сердечко.</p>
+      </div>
+    </dialog>
+    <dialog id="surprise" aria-labelledby="gift-title">
+      <div class="panel">
+        <h2 id="gift-title">Сюрприз от лиса</h2>
+        <p id="gift-tip" aria-live="polite">
+          Сотрите иней пальцем или мышью, чтобы узнать, куда зовёт лис.
+        </p>
+        <div class="present">
+          <div id="invitation" aria-hidden="true">
+            <img alt="" />
+            <div>
+              <time></time>
+              <h3></h3>
+              <span></span>
+            </div>
+          </div>
+          <canvas id="frost" aria-hidden="true"></canvas>
+        </div>
+        <div class="reveal-controls">
+          <button id="uncover" class="primary">Стереть иней</button>
+          <a class="primary" id="invite-link" hidden
+            >На Окрест <svg class="i"><use href="#ext" /></svg
+          ></a>
+          <button
+            class="round"
+            id="retry"
+            hidden
+            aria-label="Другая идея"
+            title="Другая идея"
+          >
+            <svg class="i"><use href="#repeat" /></svg>
+          </button>
+        </div>
+        <button id="download" type="button" hidden>
+          <svg class="i" viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >Скачать приглашение
+        </button>
+      </div>
+    </dialog>
+    <img id="invite-art" hidden alt="" src="assets/mobile.webp" />
+    <script>
+      document.querySelectorAll("dialog").forEach((d) => {
+        const b = document.createElement("button");
+        b.className = "round close";
+        b.setAttribute("aria-label", "Закрыть");
+        b.innerHTML = '<svg class="i"><use href="#close"/></svg>';
+        b.onclick = () => d.close();
+        // Chromium can suppress the first click immediately after scratching.
+        if (d.id === "surprise") {
+          b.addEventListener(
+            "touchend",
+            (event) => {
+              const touch = event.changedTouches[0];
+              if (
+                !event.touches.length &&
+                b.contains(
+                  document.elementFromPoint(touch.clientX, touch.clientY),
+                )
+              ) {
+                event.preventDefault();
+                d.close();
+              }
+            },
+            { passive: false },
+          );
+        }
+        d.prepend(b);
+      });
+    </script>
+  </body>
+</html>

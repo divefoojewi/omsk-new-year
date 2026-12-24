@@ -1,0 +1,296 @@
+#route {
+  margin-block: clamp(62px, 7vw, 104px);
+  scroll-margin-top: 40px;
+  color: var(--ink);
+}
+#route .rail-hint {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  margin: 14px 0 clamp(20px, 2.4vw, 36px);
+  color: #536781;
+}
+#route .rail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(330px, 1fr);
+  border-radius: 30px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 12px 40px #1938700d;
+}
+#route .rail-map {
+  position: relative;
+  min-height: 100%;
+  aspect-ratio: 900/550;
+  width: 100%;
+  background: #193969 url(assets/rail.webp) center/100% 100% no-repeat;
+  isolation: isolate;
+}
+#route .rail-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#route .rail-map small {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  font-size: clamp(10px, 1vw, 12px);
+  color: #153d64;
+  text-shadow: 0 1px 5px white;
+}
+#route button {
+  cursor: pointer;
+}
+#route .rail-pin {
+  position: absolute;
+  transform: translate(-50%, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+#route .rail-pin span {
+  font-size: clamp(12px, 1.05vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  display: block;
+  white-space: nowrap;
+  padding: 0.65em 1em;
+  color: var(--ink);
+  background: white;
+  border-radius: 50px;
+  box-shadow: 0 3px 12px #0b1c3e55;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+#route .rail-pin span::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  background: inherit;
+  left: calc(50% - 5px);
+  transform: translateY(calc(-0.65em - 4px)) rotate(45deg);
+}
+#route .rail-pin:hover span {
+  transform: translateY(3px);
+}
+#route .rail-pin[aria-pressed="true"] span,
+#route .rail-tabs button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+#route .rail-ticket {
+  position: relative;
+  background: #fff;
+  padding: clamp(24px, 2.7vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+#route .rail-ticket::after,
+#route .rail-ticket::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+}
+#route .rail-ticket::after {
+  top: auto;
+  bottom: -15px;
+}
+#route .rail-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+}
+#route .rail-tabs::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  border-top: 2px dashed #c4d2e3;
+  z-index: -1;
+}
+#route .rail-tabs button {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  font-weight: 700;
+  border: 0;
+  border-radius: 50%;
+  color: #465f85;
+  background: #eff4fc;
+}
+#route .rail-tabs button:hover {
+  box-shadow: 0 0 0 3px #f4c864;
+}
+#route .rail-detail time {
+  font-weight: 700;
+  font-size: 15px;
+  color: #a6372f;
+}
+#route .rail-detail h3 {
+  font-family: Unbounded, sans-serif;
+  font-weight: 650;
+  font-size: clamp(19px, 1.6vw, 24px);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  margin: 10px 0;
+}
+#route .rail-detail p {
+  margin: 0;
+  color: #586b85;
+  line-height: 1.4;
+  font-size: 16px;
+}
+#route .rail-links {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+#route .rail-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 50px;
+  background: var(--gold);
+  text-decoration: none;
+}
+#route .rail-links a:hover {
+  background: #ffdb7c;
+}
+#route .rail-links button {
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  border: 0;
+  min-height: 32px;
+}
+#route .rail-links button:hover {
+  text-decoration: underline;
+}
+#route :is(button, a):focus-visible {
+  outline: 3px solid #ed8150;
+  outline-offset: 3px;
+}
+@media (max-width: 1030px) {
+  #route .rail-layout {
+    grid-template-columns: 100%;
+  }
+  #route .rail-ticket {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    align-items: center;
+    gap: 18px 32px;
+  }
+  #route .rail-tabs {
+    grid-column: 1/-1;
+  }
+  #route .rail-ticket::after {
+    bottom: auto;
+    left: auto;
+    top: -15px;
+    right: -15px;
+  }
+}
+@media (max-width: 680px) {
+  #route .rail-layout {
+    border-radius: 20px;
+  }
+  #route .rail-ticket {
+    grid-template-columns: 100%;
+    padding: 22px;
+  }
+  #route .rail-pin span {
+    padding: 0.65em 0.62em;
+    font-size: clamp(10px, 2.5vw, 13px);
+  }
+  #route .rail-pin:nth-of-type(1) {
+    left: 19% !important;
+  }
+  #route .rail-pin:nth-of-type(2) {
+    left: 51% !important;
+  }
+  #route .rail-pin:nth-of-type(3) {
+    left: 81% !important;
+  }
+  #route .rail-detail h3 {
+    font-size: 18px;
+  }
+  #route .rail-map small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #route .running .rail-steam circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: railPuff 0.58s alternate infinite ease-in-out;
+  }
+  #route .running .rail-steam circle:nth-child(2) {
+    animation-delay: -0.18s;
+  }
+  #route .running .rail-steam circle:nth-child(3) {
+    animation-delay: -0.36s;
+  }
+}
+@keyframes railPuff {
+  to {
+    transform: translate(-5px, -6px) scale(1.24);
+    opacity: 0.28;
+  }
+}
+#route .rail-layout {
+  border: 1px solid #dfe8f3;
+}
+#route .rail-ticket {
+  background: #f1f7ff;
+  border-left: 2px dashed #cadaec;
+}
+#route .rail-ticket::after,
+#route .rail-ticket::before {
+  background: white;
+}
+#route .rail-links a,
+#route .rail-pin[aria-pressed="true"] span,
+#route .rail-tabs button[aria-pressed="true"] {
+  color: white;
+  background: #d92932;
+}
+#route .rail-tabs button:not([aria-pressed="true"]) {
+  background: white;
+  border: 1px solid #d4dfef;
+}
+#route .rail-links a:hover {
+  background: #be1d29;
+}
+#route .rail-pin span {
+  box-shadow: 0 3px 12px #16437740;
+}
+@media (max-width: 1030px) {
+  #route .rail-ticket {
+    border: 0;
+    border-top: 2px dashed #cadaec;
+  }
+}
