@@ -350,9 +350,7 @@ form.onsubmit = async (e) => {
   validate();
   const send = form.querySelector("[type=submit]");
   if (send.disabled || !form.reportValidity()) return;
-  form.reset();
-  validate();
-  feedback.textContent = "Форма заполнена верно. Это демонстрация, данные не отправлены.";
+  feedback.textContent = "Данные заполнены верно.";
 };
 callback.addEventListener("close",()=>{form.reset();validate();feedback.textContent=""});
 const snow = $("#snow"),
@@ -652,7 +650,7 @@ snowfall();
       setTimeout(() => URL.revokeObjectURL(download.href), 30000);
     } catch {
       tip.textContent =
-        "Для скачивания откройте файл Omsk-V3.html или запустите сайт через сервер.";
+        "Не удалось скачать приглашение. Попробуйте ещё раз.";
     } finally {
       button.disabled = false;
     }

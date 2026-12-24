@@ -53,7 +53,7 @@
       <div class="rail-ticket">
         <div class="rail-tabs" role="group" aria-label="Выбор остановки">${stations.map(({ name }, i) => `<button type="button" data-rail="${i}" aria-label="Остановка ${i + 1}. ${name}">${i + 1}</button>`).join("")}</div>
         <div class="rail-detail" aria-live="polite" aria-atomic="true"></div>
-        <div class="rail-links"><a>На Окрест <svg class="i" aria-hidden="true"><use href="#ext"/></svg></a><button type="button" data-request="">Заказать звонок</button></div>
+        <div class="rail-links"><a>На Окрест <svg class="i" aria-hidden="true"><use href="#ext"/></svg></a><button type="button" data-request="">Заявка на звонок</button></div>
       </div>
     </div>`;
   const path = block.querySelector("#omsk-rail");
